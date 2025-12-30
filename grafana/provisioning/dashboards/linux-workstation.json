@@ -603,7 +603,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "topk(10, rate(namedprocess_namegroup_cpu_seconds_total[5m]) * 100)",
+          "expr": "topk(10, sum by (groupname) (rate(namedprocess_namegroup_cpu_seconds_total[5m])) * 100)",
           "format": "table",
           "instant": true,
           "legendFormat": "{{groupname}}",
@@ -733,7 +733,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "topk(10, namedprocess_namegroup_memory_bytes{memtype=\"resident\"})",
+          "expr": "topk(10, sum by (groupname) (namedprocess_namegroup_memory_bytes{memtype=\"resident\"}))",
           "format": "table",
           "instant": true,
           "legendFormat": "{{groupname}}",
